@@ -26,8 +26,10 @@ class InstagramPublisher
 
     public function __construct()
     {
-        $this->accessToken = (string) (config('services.instagram.access_token') ?? '');
-        $this->accountId   = (string) (config('services.instagram.account_id') ?? '');
+        $rawToken          = (string) (config('services.instagram.access_token') ?? '');
+        $rawAccount        = (string) (config('services.instagram.account_id') ?? '');
+        $this->accessToken = trim($rawToken, "'\"\r\n\t ");
+        $this->accountId   = trim($rawAccount, "'\"\r\n\t ");
         $version           = (string) (config('services.instagram.graph_version') ?? 'v21.0');
         $this->baseUrl     = "https://graph.facebook.com/{$version}";
     }

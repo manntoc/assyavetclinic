@@ -31,14 +31,28 @@ class InstagramContentSlide extends Model
     }
 
     /**
-     * Return public URL for the slide image (uploaded or rendered).
+     * Return public URL for the slide source image (uploaded or AI generated photo).
+     * NEVER returns rendered_path to prevent recursive nesting inside the canvas.
      */
     public function getImageUrlAttribute(): ?string
     {
-        $path = $this->rendered_path ?: $this->image_path;
+        $path = $this->image_path;
         if (!$path) return null;
 
         // If already an absolute URL (e.g. http://...)
+        if (filter_var($path, FILTER_VALIDATE_URL)) return $path;
+
+        return asset('storage/' . ltrim($path, '/'));
+    }
+
+    /**
+     * Return public URL for the rendered canvas image (ready for Instagram publishing).
+     */
+    public function getRenderedUrlAttribute(): ?string
+    {
+        $path = $this->rendered_path;
+        if (!$path) return null;
+
         if (filter_var($path, FILTER_VALIDATE_URL)) return $path;
 
         return asset('storage/' . ltrim($path, '/'));

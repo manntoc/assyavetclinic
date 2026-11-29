@@ -37,7 +37,7 @@
     $brand       = InstagramBrandResolver::resolve();
     $purpose     = $slide->purpose     ?? 'hook';
     $layout      = $slide->layout      ?? 'hook_center';
-    $hasImage    = !empty($slide->image_path) || !empty($slide->rendered_path);
+    $hasImage    = !empty($slide->image_path);
     $imageUrl    = $slide->image_url ?? null;
     $totalSlides = $content->slides->count() ?: 3;
     $slideNum    = $slide->slide_number ?? 1;
